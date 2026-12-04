@@ -1,27 +1,21 @@
-# 关于我 / About Me
+# 关于
 
-你好！我是 **夏叶** ，一个在数字世界中默默无闻的一片叶子。
+你好，我是 **繁花飘落**。
 
-## 🛠️ 关于本站
+这里是我的个人博客「拾页之间」，用来记录技术、生活，和一些值得留下的片段。名字取自「拾起散落的书页」——不追求体系，只把值得记的东西一页页收起来。
 
-这个网站使用 **Astro** 框架构建，采用了 [Firefly](https://github.com/CuteLeaf/Firefly) 模板，Firefly 是基于 [Fuwari](https://github.com/saicaca/fuwari) 的二次开发。
+## 这个站点
 
-**Firefly** 是一款基于 Astro 框架和 Fuwari 模板开发的清新美观且现代化个人博客主题模板，专为技术爱好者和内容创作者设计。该主题融合了现代 Web 技术栈，提供了丰富的功能模块和高度可定制的界面，让您能够轻松打造出专业且美观的个人博客网站。
+- 基于 **Astro** 构建，全站静态预渲染，部署在 Cloudflare
+- 文章用 Markdown 写，`git push` 后自动构建发布
+- 「动态」由自建的 **Memos** 驱动，发布即生效，不需要重新构建
+- 全站无外部 CDN 依赖，字体、图标、脚本均自托管
 
+## 找到我
 
-**🖥️在线预览： [Firefly - Demo site](https://firefly.cuteleaf.cn/)**
-
-**📝Firefly使用文档： [https://docs-firefly.cuteleaf.cn](https://docs-firefly.cuteleaf.cn/)**
-
-**⭐Firefly开源地址：[https://github.com/CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly)** 
-
-**⭐Fuwari开源地址：[https://github.com/saicaca/fuwari](https://github.com/saicaca/fuwari)**
-
-::github{repo="CuteLeaf/Firefly"}
-
-::github{repo="saicaca/fuwari"}
+- GitHub：[hssos](https://github.com/hssos)
+- 动态：[/dynamic/](/dynamic/)
 
 ---
 
-*感谢你的来访！希望在这里能找到对你有用的内容！*
-
+*感谢来访，愿你在这里拾到一两页喜欢的内容。*

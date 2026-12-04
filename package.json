@@ -1,7 +1,9 @@
 {
-  "name": "firefly",
+  "name": "shiyue-zhijian",
   "type": "module",
-  "version": "6.17.0",
+  "version": "1.0.0",
+  "description": "拾页之间 - 个人博客",
+  "author": "繁花飘落",
   "engines": {
     "node": ">=22.23.4"
   },

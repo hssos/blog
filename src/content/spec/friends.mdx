@@ -8,11 +8,13 @@ description: "与优秀的朋友们一起成长"
 {/* ========== 站点信息 ========= */}
 
 export const site = {
-  name: "夏夜流萤",
-  desc: "飞萤之火自无梦的长夜亮起，绽放在终竟的明天。",
-  url: "https://blog.cuteleaf.cn",
-  avatar: "https://weavatar.com/avatar/d252655d40d6874417a720bad0a6c5f77f8f6a1fd2f882f8f338402dc37e4190?s=640",
-  email: "xiaye@msn.com",
+  name: "拾页之间",
+  desc: "记录技术与生活，把值得留下的片段一页页收起来。",
+  url: "https://blog.hssos.com",
+  // 页面展示用相对路径（本地预览也能显示），交换友链时复制下面的完整地址
+  avatar: "/assets/images/avatar.jpg",
+  avatarFull: "https://blog.hssos.com/assets/images/avatar.jpg",
+  email: "chensian42@gmail.com",
 };
 
 {/* ========= 注意事项 ========== */}
@@ -57,7 +59,7 @@ export const notes = [
             { label: "站点名称", value: site.name },
             { label: "站点描述", value: site.desc },
             { label: "站点链接", value: site.url },
-            { label: "头像链接", value: site.avatar },
+            { label: "头像链接", value: site.avatarFull },
           ].map((item) => (
             <div class="flex items-center justify-between gap-2 rounded-lg bg-black/5 dark:bg-white/5 px-3 py-2">
               <div class="min-w-0">

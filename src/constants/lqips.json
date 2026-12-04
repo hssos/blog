@@ -1,12 +1,9 @@
 {
   "src:assets/images/avatar.avif": "dcd8d5d1cecabea9a9",
-  "src:assets/images/logo/firefly-light.png": "000000000000000000",
-  "src:assets/images/logo/firefly-dark.png": "ffffffffffffffffff",
-  "public:assets/images/sponsor/wechat.png": "d5d5d5dad9d7dbd8cf",
-  "public:assets/images/sponsor/alipay.png": "8ebbde91bedf93c0e0",
-  "public:assets/images/ad/ad1.webp": "a1b8b68a8e918c8f93",
-  "src:content/projects/images/firefly.avif": "b5b0b3bcb6bbe0e0df",
   "src:assets/images/avatar.jpg": "4a76ad4875ac797c82",
   "src:assets/images/CustomWallpaper/banner-mobile.webp": "0632871a45943980d3",
-  "src:assets/images/CustomWallpaper/banner-desktop.webp": "0b3b8f063a8b1379d3"
+  "src:assets/images/CustomWallpaper/banner-desktop.webp": "0b3b8f063a8b1379d3",
+  "public:assets/images/avatar.jpg": "4a76ad4875ac797c82",
+  "src:assets/images/logo/logo-light.png": "000000000000000000",
+  "src:assets/images/logo/logo-dark.png": "ffffffffffffffffff"
 }
