@@ -5,7 +5,7 @@ export const announcementConfig: AnnouncementConfig = {
 	title: "",
 
 	// 公告内容
-	content: "博客还在搭建中，文章会陆续搬进来。",
+	content: "博客还在搭建中。",
 
 	// 是否允许用户关闭公告
 	closable: false,

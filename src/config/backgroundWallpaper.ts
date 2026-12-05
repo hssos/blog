@@ -37,9 +37,12 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	 */
 	src: {
 		// 桌面背景图片（支持单张或多张随机）
-		desktop: "assets/images/CustomWallpaper/banner-desktop.webp",
+		// 必应每日壁纸，经 /api/bing 代理（服务端拉取 + 302 到必应 CDN）
+		// 注意：项目 trailingSlash 为 "always"，路径必须带结尾斜杠，否则 404
+		desktop: "/api/bing/",
 		// 移动背景图片（支持单张或多张随机）
-		mobile: "assets/images/CustomWallpaper/banner-mobile.webp",
+		// 手机端用同一张 16:9 图，靠 object-cover 裁切；不另取竖图
+		mobile: "/api/bing/",
 	},
 	// 横幅壁纸和全屏壁纸共享配置
 	common: {
@@ -52,14 +55,12 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			// 是否启用主页横幅文字
 			enable: true,
 			// 主页横幅主标题
-			title: "拾页之间",
+			title: "繁花飘落",
 			// 主页横幅主标题字体大小
 			titleSize: "4.5rem",
 			// 主页横幅副标题
 			subtitle: [
-				"在页与页之间，留一点空白",
 				"记录技术与生活",
-				"Between pages, between thoughts",
 			],
 			// 主页横幅副标题字体大小
 			subtitleSize: "1.5rem",
@@ -76,7 +77,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 				pauseTime: 2000,
 			},
 			// 是否显示标题下方的链接图标
-			linksEnable: true,
+			linksEnable: false,
 			// 首页横幅标题下方的链接图标（可选，支持 showName 显示文字）
 			// 图标支持 Iconify 格式：fa7-brands:github、fa7-solid:envelope、mdi:rss 等
 			links: [

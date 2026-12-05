@@ -42,24 +42,24 @@ const pages = resolvePageToggles({
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "拾页之间",
+	title: "繁花飘落",
 
-	// 站点副标题
-	subtitle: "Between pages",
+	// 站点副标题（留空则浏览器标题只显示站名）
+	subtitle: "",
 
 	// 站点 URL
 	site_url: "https://blog.hssos.com",
 
 	// 站点描述
 	description:
-		"拾页之间，记录技术、阅读与生活。",
+		"繁花飘落，记录技术、阅读与生活。",
 
 	// 站点关键词
 	keywords: [
 		"博客",
 		"技术博客",
 		"独立开发",
-		"拾页之间",
+		"繁花飘落",
 	],
 
 	// 主题色
@@ -86,14 +86,10 @@ export const siteConfig: SiteConfig = {
 	// Favicon 配置
 	// 如果启用了OpenGraph图片功能，数组中需要包含png格式的favicon图标
 	favicon: [
-		{
-			// 图标文件路径
-			src: "/favicon/clover-32.png",
-			// 可选，指定主题 'light' | 'dark'
-			// theme: "light",
-			// 可选，图标大小
-			// sizes: "32x32",
-		},
+		// 180 放第一位：Layout 取数组里第一个 png 当 apple-touch-icon
+		{ src: "/favicon/flower-180.png", sizes: "180x180" },
+		{ src: "/favicon/flower-32.png", sizes: "32x32" },
+		{ src: "/favicon/flower-192.png", sizes: "192x192" },
 	],
 
 	// 导航栏配置
@@ -109,12 +105,12 @@ export const siteConfig: SiteConfig = {
 		// 使用 Astro 图标库时不需要设置 valueDark，图标会自动跟随主题亮暗色切换
 		logo: {
 			type: "image",
-			value: "assets/images/logo/logo-light.png",
-			valueDark: "assets/images/logo/logo-dark.png",
-			alt: "🍀",
+			value: "assets/images/logo/logo-flower-light.png",
+			valueDark: "assets/images/logo/logo-flower-dark.png",
+			alt: "繁花飘落",
 		},
 		// 导航栏标题
-		title: "拾页之间",
+		title: "繁花飘落",
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中

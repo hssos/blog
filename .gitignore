@@ -54,6 +54,9 @@ package/
 # local wrangler state
 .wrangler/
 
+# 本地测试脚本与截图（运行时验证用，不入库）
+.review/
+
 # AI assistant notes
 AGENTS.md
 CLAUDE.md

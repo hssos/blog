@@ -23,7 +23,7 @@ export async function GET(context: APIContext): Promise<Response> {
 		title: siteConfig.title,
 		description: siteConfig.subtitle || "No description",
 		site: context.site ?? "https://blog.hssos.com",
-		customData: `<templateTheme>拾页之间</templateTheme>
+		customData: `<templateTheme>繁花飘落</templateTheme>
 		<templateThemeVersion>${pkg.version}</templateThemeVersion>
 		<templateThemeUrl>https://blog.hssos.com</templateThemeUrl>
 		<lastBuildDate>${formatDateI18nWithTime(new Date())}</lastBuildDate>`,
