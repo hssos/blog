@@ -10,7 +10,9 @@ export type WidgetComponentType =
 	| "calendar"
 	| "music"
 	| "siteInfo"
-	| "dynamic";
+	| "dynamic"
+	| "timeGreeting"
+	| "weather";
 
 export type WidgetComponentConfig = {
 	type: WidgetComponentType; // 组件类型
@@ -40,6 +42,32 @@ export type WidgetSpecificConfig = {
 	ad?: AdConfig; // 广告组件专用配置
 	siteInfo?: SiteInfoConfig; // 站点信息组件专用配置
 	dynamic?: DynamicWidgetConfig; // 最新动态组件专用配置
+	timeGreeting?: TimeGreetingConfig; // 时间问候卡专用配置
+	weather?: WeatherConfig; // 天气卡专用配置
+};
+
+// 时间问候卡专用配置
+export type TimeGreetingConfig = {
+	// 是否显示底部配图
+	showImage?: boolean;
+	// 配图接口，{seed} 会被替换成当天日期（同一天内保持同一张）
+	imageApi?: string;
+};
+
+// 天气卡专用配置
+export type WeatherConfig = {
+	// 卡片标题，默认「天气预报」
+	title?: string;
+	// 是否按访客 IP 自动定位，失败或关闭时回退到下面的默认坐标
+	enableIpLocate?: boolean;
+	// 缓存分钟数，默认 30
+	cacheMinutes?: number;
+	// 默认纬度（定位失败时使用）
+	latitude?: number;
+	// 默认经度（定位失败时使用）
+	longitude?: number;
+	// 默认显示的城市名
+	cityLabel?: string;
 };
 
 export type DynamicWidgetConfig = {

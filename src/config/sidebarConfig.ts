@@ -65,6 +65,23 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			showOnPostPage: true,
 		},
 		{
+			// 组件类型：最新动态组件
+			type: "dynamic",
+			// 是否启用该组件
+			enable: true,
+			// 组件位置
+			position: "top",
+			// 是否在文章详情页显示
+			showOnPostPage: true,
+			// 组件专属配置
+			specificConfig: {
+				dynamic: {
+					// 显示的最新动态数量
+					limit: 2,
+				},
+			},
+		},
+		{
 			// 组件类型：分类组件
 			type: "categories",
 			// 是否启用该组件
@@ -99,8 +116,28 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 	// 右侧边栏组件配置列表
 	rightComponents: [
 		{
-			// 组件类型：最新动态组件
-			type: "dynamic",
+			// 组件类型：时间问候卡（本地时间 + 中文星期 + 随机配图）
+			type: "timeGreeting",
+			// 是否启用该组件
+			enable: true,
+			// 组件位置
+			position: "top",
+			// 仅首页等非文章页显示
+			showOnPostPage: false,
+			// 组件专属配置
+			specificConfig: {
+				timeGreeting: {
+					// 是否显示底部配图
+					showImage: true,
+					// 配图接口，{seed} 会替换成当天日期
+					// 可选：https://t.alcy.cc/fj?t={seed}（国内，webp）
+					imageApi: "https://picsum.photos/seed/{seed}/800/420",
+				},
+			},
+		},
+		{
+			// 组件类型：天气预报（open-meteo，免 key；IP 定位失败回退默认城市）
+			type: "weather",
 			// 是否启用该组件
 			enable: true,
 			// 组件位置
@@ -109,9 +146,16 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			showOnPostPage: true,
 			// 组件专属配置
 			specificConfig: {
-				dynamic: {
-					// 显示的最新动态数量
-					limit: 2,
+				weather: {
+					title: "天气预报",
+					// 按访客 IP 定位；关闭后固定用下面的坐标
+					enableIpLocate: true,
+					// 缓存分钟数
+					cacheMinutes: 30,
+					// 定位失败时的回退城市（武汉）
+					latitude: 30.5928,
+					longitude: 114.3055,
+					cityLabel: "武汉市",
 				},
 			},
 		},

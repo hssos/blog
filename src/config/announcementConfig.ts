@@ -8,7 +8,7 @@ export const announcementConfig: AnnouncementConfig = {
 	content: "博客还在搭建中，文章会陆续搬进来。",
 
 	// 是否允许用户关闭公告
-	closable: true,
+	closable: false,
 
 	link: {
 		// 启用链接

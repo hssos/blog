@@ -82,14 +82,17 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
-	// 关于
+	// 更多及其子菜单
 	links.push({
-		name: "关于",
+		name: "更多",
 		url: "#",
-		icon: "material-symbols:info",
+		icon: "material-symbols:more-horiz",
 		children: [
 			// 关于页面
 			LinkPresets.About,
+
+			// RSS 订阅页
+			LinkPresets.RSS,
 		],
 	});
 
@@ -201,6 +204,11 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		name: "关于我",
 		url: "/about/",
 		icon: "material-symbols:person",
+	},
+	RSS: {
+		name: "RSS 订阅",
+		url: "/rss/",
+		icon: "material-symbols:rss-feed",
 	},
 };
 

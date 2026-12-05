@@ -27,14 +27,41 @@ import type { FontDefinition, FontSelectionConfig } from "@/types/fontConfig";
 // 适用于 Astro Font API 的字体配置，支持自动下载、缓存和优化加载
 // 本地开发调试的情况下，修改后需要每次重启开发服务器才能生效
 export const fontsList: FontDefinition[] = [
+	// 资源圆体 CN（Resource Han Rounded CN）—— 简体中文圆体，SIL OFL 1.1
+	// 基于思源黑体圆角化改造，覆盖 30887 码位，简体常用字无缺字。
+	// 字体文件较大（单字重约 14MB），由 scripts/subset-fonts.ts 在构建后
+	// 按页面实际用字裁剪成 woff2 子集，部署包里不会出现原始 TTF。
 	{
-		name: "Zen Maru Gothic",
-		cssVariable: "--font-zen-maru-gothic",
-		provider: "fontsource",
-		weights: ["300", "400", "500", "600", "700"],
+		name: "Resource Han Rounded CN",
+		cssVariable: "--font-han-rounded",
+		provider: "local",
 		styles: ["normal"],
-		subsets: ["latin", "cyrillic"],
-		fallbacks: ["sans-serif"],
+		fallbacks: [
+			"system-ui",
+			"-apple-system",
+			"Segoe UI",
+			"Microsoft YaHei",
+			"sans-serif",
+		],
+		options: {
+			variants: [
+				{
+					src: ["./public/assets/fonts/ResourceHanRoundedCN-Regular.woff2"],
+					weight: "400",
+					style: "normal",
+				},
+				{
+					src: ["./public/assets/fonts/ResourceHanRoundedCN-Medium.woff2"],
+					weight: "500",
+					style: "normal",
+				},
+				{
+					src: ["./public/assets/fonts/ResourceHanRoundedCN-Bold.woff2"],
+					weight: "700",
+					style: "normal",
+				},
+			],
+		},
 	},
 	{
 		name: "Inter",
@@ -89,12 +116,12 @@ export const fontConfig: FontSelectionConfig = {
 	enable: true,
 	// 当前选择的字体 CSS 变量名（对应上方 fonts 中的 cssVariable）
 	// 使用 "system" 表示系统字体（不加载任何自定义字体）
-	selected: ["system"],
+	selected: ["--font-han-rounded"],
 
 	// 各区域独立字体设置（填写上方 fonts 中的 cssVariable，留空则使用全局 selected 字体）
 	// 例如：bannerTitleFont: "--font-inter", 表示主页横幅主标题使用 Inter 字体
 	// 主页横幅主标题字体
-	bannerTitleFont: "--font-zen-maru-gothic",
+	bannerTitleFont: "--font-han-rounded",
 	// 主页横幅副标题字体
 	bannerSubtitleFont: "--font-inter",
 	// 导航栏标题字体
@@ -108,6 +135,11 @@ export const fontConfig: FontSelectionConfig = {
 		"--font-greatvibes": {
 			// 额外包含的字符
 			extraChars: "",
+		},
+		// 资源圆体：按 dist 页面实际用字裁剪，另补上动态内容/评论里常见的字符
+		"--font-han-rounded": {
+			extraChars:
+				"的一是不了人我在有他这为之大来以个中上们到说国和地也子时道出而要于就下得可你年生自会那后能对着事其里所去行过家十用发天如然作方成者多日都三小军二无同么经法当起与好看学进种将还分此心前面又定见只主没公从",
 		},
 	},
 };

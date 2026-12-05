@@ -344,7 +344,26 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
         background: color-mix(in oklch, var(--primary) 12%, transparent);
     }
     .mobile-menu-item[data-active="true"] {
+        position: relative;
         background: var(--drawer-selected-bg);
+        /* 亮色下主色直接做文字色对比度不足（hue 250 时几乎看不见），压暗到同色系深蓝 */
+        color: color-mix(in oklch, var(--primary) 65%, black);
+        font-weight: 600;
+    }
+    /* 左侧指示条：不依赖颜色深浅也能一眼认出当前页 */
+    .mobile-menu-item[data-active="true"]::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 50%;
+        width: 3px;
+        height: 22px;
+        margin-top: -11px;
+        border-radius: 999px;
+        background: var(--primary);
+    }
+    :root.dark .mobile-menu-item[data-active="true"] {
+        /* 暗色底上亮主色本身对比度足够，不需要压暗 */
         color: var(--primary);
     }
     .mobile-menu-item-icon {
