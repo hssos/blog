@@ -1,5 +1,4 @@
 ---
-import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { Icon } from "astro-icon/components";
 import ci from "ci-info";
@@ -10,6 +9,7 @@ import { i18n } from "@/i18n/translation";
 import type { WidgetComponentConfig } from "@/types/config";
 import { detectBuildPlatform } from "@/utils/build-platform";
 import { formatDateI18nWithTime } from "@/utils/date-utils";
+import pkg from "../../../package.json";
 
 interface Props {
 	class?: string;
@@ -24,13 +24,10 @@ const showTitle = widgetConfig?.showTitle !== false;
 // ---- 构建时收集版本和环境信息 ----
 
 // 博客版本（从 package.json 读取）
-let blogVersion = "unknown";
-try {
-	const pkg = JSON.parse(
-		readFileSync(new URL("../../../package.json", import.meta.url), "utf-8"),
-	);
-	blogVersion = pkg.version || "unknown";
-} catch {}
+// 注意：不能用 readFileSync + new URL(相对路径, import.meta.url)——
+// 打包后 import.meta.url 指向 dist/server/entry.mjs，相对路径会跑到项目根目录之外，
+// 读不到文件，版本号就变成 unknown。改成静态 import，由打包器在构建期直接内联。
+const blogVersion = pkg.version || "unknown";
 
 // Astro 版本（从已安装的 astro 包读取）
 let astroVersion = "unknown";
