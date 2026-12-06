@@ -5,5 +5,13 @@
 	"assets": {
 		"directory": "./dist",
 		"not_found_handling": "404-page"
-	}
+	},
+	// Astro 的 Cloudflare 适配器要求 SESSION 绑定；显式写出已存在的 namespace ID，
+	// 否则每次部署 wrangler 都会尝试重新创建并因「同名已存在」而失败。
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "dd5f42f961c1483594467e38806fc554"
+		}
+	]
 }
