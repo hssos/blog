@@ -1,0 +1,102 @@
+---
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import "@/styles/pages/common.css";
+import "@/styles/pages/server.css";
+
+const title = "服务器";
+const description = "运行状态 · 每 5 分钟采集";
+---
+
+<MainGridLayout title={title} description={description}>
+	<section class="page-shell srv" id="srv-root">
+		<header class="card-base page-header">
+			<div class="page-heading">
+				<div class="page-icon" aria-hidden="true">
+					<Icon name="material-symbols:dns" />
+				</div>
+				<div>
+					<h2>{title}</h2>
+					<p>{description}</p>
+				</div>
+			</div>
+			<div class="page-count" aria-label="连续运行">
+				<Icon name="material-symbols:power" />
+				<strong id="srv-uptime-days">--</strong>
+				<span>天连续运行</span>
+			</div>
+		</header>
+
+		<div class="srv-metrics">
+			<div class="card-base srv-metric">
+				<div class="srv-metric-top">
+					<span class="srv-metric-label">
+						<Icon name="material-symbols:speed" />
+						CPU
+					</span>
+					<span class="srv-metric-value" id="srv-cpu">--</span>
+				</div>
+				<div class="srv-bar"><i id="srv-cpu-bar"></i></div>
+				<div class="srv-metric-foot">
+					<span id="srv-cpu-cores">-- 核</span>
+					<span id="srv-load">负载 --</span>
+				</div>
+			</div>
+
+			<div class="card-base srv-metric">
+				<div class="srv-metric-top">
+					<span class="srv-metric-label">
+						<Icon name="material-symbols:memory" />
+						内存
+					</span>
+					<span class="srv-metric-value" id="srv-mem">--</span>
+				</div>
+				<div class="srv-bar"><i id="srv-mem-bar"></i></div>
+				<div class="srv-metric-foot">
+					<span id="srv-mem-detail">-- / -- MB</span>
+				</div>
+			</div>
+
+			<div class="card-base srv-metric">
+				<div class="srv-metric-top">
+					<span class="srv-metric-label">
+						<Icon name="material-symbols:hard-drive" />
+						磁盘
+					</span>
+					<span class="srv-metric-value" id="srv-disk">--</span>
+				</div>
+				<div class="srv-bar"><i id="srv-disk-bar"></i></div>
+				<div class="srv-metric-foot">
+					<span id="srv-disk-detail">-- / -- GB</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="srv-panels">
+			<div class="card-base srv-panel">
+				<h3>
+					<Icon name="material-symbols:dns" />
+					服务状态
+				</h3>
+				<ul id="srv-services">
+					<li class="srv-row srv-placeholder">加载中…</li>
+				</ul>
+			</div>
+
+			<div class="card-base srv-panel">
+				<h3>
+					<Icon name="material-symbols:monitor-heart" />
+					对外连通性
+				</h3>
+				<ul id="srv-checks">
+					<li class="srv-row srv-placeholder">加载中…</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="srv-foot">
+			<span id="srv-updated">数据更新于 --</span>
+			<button type="button" class="srv-btn" data-refresh>刷新</button>
+		</div>
+	</section>
+</MainGridLayout>

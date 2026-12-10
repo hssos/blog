@@ -586,5 +586,9 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 
 <script>
   import { initLayout } from "@/utils/layout-init";
+  import { initServerStatus } from "@/utils/server-status-init";
   initLayout();
+  // /server/ 页面的数据渲染：swup 软导航会丢弃页面内的 <script>，
+  // 所以这段逻辑必须挂在全局脚本上（详见 utils/server-status-init.ts 注释）
+  initServerStatus();
 </script>
